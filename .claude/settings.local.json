@@ -14,7 +14,16 @@
       "Bash(git commit *)",
       "Bash(node *)",
       "Bash(npm run *)",
-      "Bash(npx vitest *)"
+      "Bash(npx vitest *)",
+      "Read(//tmp/**)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(kill %1)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://picsum.photos/200/200\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://placehold.co/600x400\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://images.unsplash.com/photo-1570194065650-d99fb4ee8e39?w=200&q=80\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://loremflickr.com/800/800/skincare\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://placehold.co/600x400/e8e4dc/5c7a5e?text=Aura+Skincare\")"
     ]
   }
 }
