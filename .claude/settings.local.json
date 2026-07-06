@@ -10,7 +10,9 @@
       "Bash(cp -r /tmp/aura-temp/.git /tmp/aura-temp/.gitignore /tmp/aura-temp/* /tmp/aura-temp/.*[!.] /Users/zahrarahmani/Desktop/E-Commerce/)",
       "Bash(rsync -a /tmp/aura-temp/ /Users/zahrarahmani/Desktop/E-Commerce/ --exclude .git --exclude node_modules)",
       "Bash(npm install *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(node *)"
     ]
   }
 }
