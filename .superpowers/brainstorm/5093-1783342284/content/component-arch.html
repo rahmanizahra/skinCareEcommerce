@@ -1,0 +1,112 @@
+<h2>Component Architecture</h2>
+<p class="subtitle">Three-layer hierarchy: Tokens → Primitives → Composed → Pages</p>
+
+<div class="section">
+  <h3>Layer 1 — Design Tokens (Tailwind config)</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="mockup" style="margin:0">
+      <div class="mockup-header">Colors</div>
+      <div class="mockup-body" style="font-size:0.85rem;line-height:1.8">
+        <code>cream-50</code> → <code>cream-900</code> (warm neutrals)<br>
+        <code>sage-50</code> → <code>sage-900</code> (botanical greens)<br>
+        <code>earth-50</code> → <code>earth-900</code> (brown/sand accents)<br>
+        <code>primary</code> = sage-600<br>
+        <code>accent</code> = earth-400 (warm gold)<br>
+        <code>surface</code> / <code>muted</code> / <code>border</code>
+      </div>
+    </div>
+    <div class="mockup" style="margin:0">
+      <div class="mockup-header">Typography</div>
+      <div class="mockup-body" style="font-size:0.85rem;line-height:1.8">
+        <strong>Inter</strong> — body, UI<br>
+        <strong>Playfair Display</strong> — hero headings, brand moments<br>
+        Font scale: 12/14/16/18/20/24/32/40/48/64px<br>
+        Letter-spacing: tight on headings, normal on body
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Layer 2 — Primitive Components (12)</h3>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Button</strong><br>variants: primary, secondary, ghost, icon<br>sizes: sm, md, lg</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Input</strong><br>text, email, select, textarea<br>error/disabled states</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Badge</strong><br>status, discount, category<br>4 color variants</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Card</strong><br>product, feature, review<br>hover/focus states</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Modal</strong><br>with overlay, trap focus<br>ESC to close</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Drawer</strong><br>slide from right<br>cart, filters (mobile)</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Skeleton</strong><br>text, card, image<br>pulse animation</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Toast</strong><br>success, error, info<br>auto-dismiss, stack</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Tabs</strong><br>underline + pill variants<br>keyboard navigation</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Dropdown</strong><br>menu, select, autocomplete<br>click outside to close</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Breadcrumbs</strong><br>auto from route<br>schema.org markup</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Pagination</strong><br>page numbers + prev/next<br>disabled states</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Layer 3 — Composed Components (9)</h3>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>ProductCard</strong><br>image, badge, price, rating<br>quick-add, wishlist heart</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>ProductGallery</strong><br>main image + thumbnails<br>zoom on hover, lightbox</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>CartItem</strong><br>image, title, variant, qty<br>remove, line total</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>FilterBar</strong><br>category pills, sort select<br>active count badge</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>SearchInput</strong><br>with debounce, clear btn<br>recent searches dropdown</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>CheckoutStepper</strong><br>step indicator + nav<br>shipping → payment → review</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>ReviewCard</strong><br>stars, verified badge<br>helpful vote buttons</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>HeroBanner</strong><br>headline, CTA, bg image<br>responsive overlay</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>NewsletterSignup</strong><br>email input, submit<br>success/error state</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Layer 4 — Pages & Layouts</h3>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>RootLayout</strong><br>nav, footer, cart drawer<br>toast provider, theme toggle</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>LandingPage</strong><br>hero, featured, categories<br>testimonials, newsletter, trust</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>ProductListing</strong><br>filters, search, sort, grid<br>pagination or infinite scroll</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>ProductDetail</strong><br>gallery, info, variants, qty<br>related products</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>CartDrawer</strong><br>slide-in cart, qty update<br>empty state, subtotal, CTA</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>CheckoutPages</strong><br>3-step wizard (shipping,<br>payment, review/confirm)</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>WishlistPage</strong><br>saved items grid<br>empty state with CTA</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>AuthPages</strong><br>login, register, forgot<br>mocked, accessible</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>AccountPage</strong><br>orders, profile, addresses<br>mock data, tabbed layout</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Folder Structure</h3>
+  <pre style="background:#f5f3ef;padding:16px;border-radius:12px;font-size:0.8rem;line-height:1.7;overflow-x:auto">
+src/
+├── app/                    # Next.js App Router pages
+│   ├── layout.tsx          # Root layout (nav, footer, providers)
+│   ├── page.tsx            # Landing page
+│   ├── products/
+│   │   ├── page.tsx        # Product listing
+│   │   └── [id]/page.tsx   # Product detail
+│   ├── checkout/
+│   │   ├── page.tsx        # Redirect to step 1
+│   │   ├── shipping/page.tsx
+│   │   ├── payment/page.tsx
+│   │   └── review/page.tsx
+│   ├── wishlist/page.tsx
+│   ├── account/page.tsx
+│   └── auth/
+│       ├── login/page.tsx
+│       └── register/page.tsx
+├── components/
+│   ├── ui/                 # Primitives (Button, Input, Badge...)
+│   ├── product/            # ProductCard, ProductGallery, ReviewCard
+│   ├── cart/               # CartDrawer, CartItem, CartSummary
+│   ├── checkout/           # CheckoutStepper, ShippingForm, PaymentForm
+│   ├── layout/             # Navbar, Footer, MobileMenu
+│   └── shared/             # HeroBanner, NewsletterSignup, SearchInput
+├── lib/
+│   ├── store.ts            # Zustand (cart + wishlist)
+│   ├── data.ts             # Mock products, categories, reviews
+│   └── utils.ts            # Formatting, validation helpers
+├── hooks/                  # useDebounce, useMediaQuery, useLocalStorage
+└── types/                  # Product, Cart, User, Order types
+  </pre>
+</div>

@@ -1,0 +1,117 @@
+<h2>Data Flow & State Architecture</h2>
+<p class="subtitle">How data moves through the app — mock data, Zustand stores, and component consumption</p>
+
+<div class="section">
+  <h3>Data Sources</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="mockup" style="margin:0">
+      <div class="mockup-header">Mock Product Data (static JSON)</div>
+      <div class="mockup-body" style="font-size:0.85rem;line-height:1.8">
+        <strong>16 products</strong> across 4 categories:<br>
+        • Cleansers (4)<br>
+        • Serums & Treatments (4)<br>
+        • Moisturizers (4)<br>
+        • Masks & Extras (4)<br><br>
+        Each product has: id, name, description, price, compareAtPrice, images[], category, tags[], rating, reviewCount, ingredients[], howToUse, size variants, badge, inStock
+      </div>
+    </div>
+    <div class="mockup" style="margin:0">
+      <div class="mockup-header">Additional Mock Data</div>
+      <div class="mockup-body" style="font-size:0.85rem;line-height:1.8">
+        • <strong>Reviews</strong> — 3-6 per product with ratings, verified badge, helpful count<br>
+        • <strong>Categories</strong> — name, description, image, product count<br>
+        • <strong>Testimonials</strong> — 4-6 for landing page<br>
+        • <strong>FAQ</strong> — shipping, returns, ingredients<br>
+        • <strong>User</strong> — mock account with orders, addresses<br>
+        • No real API calls — all data imported directly
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>State Architecture</h3>
+  <div class="mockup" style="margin:0">
+    <div class="mockup-header">Zustand Stores (2)</div>
+    <div class="mockup-body">
+      <table style="width:100%;font-size:0.85rem;border-collapse:collapse">
+        <tr style="border-bottom:1px solid #e8e4dc">
+          <th style="text-align:left;padding:8px;width:20%">Store</th>
+          <th style="text-align:left;padding:8px;width:30%">State</th>
+          <th style="text-align:left;padding:8px;width:35%">Actions</th>
+          <th style="text-align:left;padding:8px">Persistence</th>
+        </tr>
+        <tr style="border-bottom:1px solid #f5f3ef">
+          <td style="padding:8px"><strong>useCartStore</strong></td>
+          <td style="padding:8px"><code>items: CartItem[]</code><br><code>isOpen: boolean</code></td>
+          <td style="padding:8px">addItem, removeItem, updateQty, clearCart, openCart, closeCart, toggleCart</td>
+          <td style="padding:8px">localStorage<br>(Zustand persist)</td>
+        </tr>
+        <tr>
+          <td style="padding:8px"><strong>useWishlistStore</strong></td>
+          <td style="padding:8px"><code>items: string[]</code> (product IDs)<br><code>isOpen: boolean</code></td>
+          <td style="padding:8px">addItem, removeItem, toggleItem, isWishlisted, clearAll</td>
+          <td style="padding:8px">localStorage<br>(Zustand persist)</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Data Flow Diagram</h3>
+  <div class="mockup" style="margin:0">
+    <div class="mockup-header">How a user action flows through the system</div>
+    <div class="mockup-body">
+      <pre style="background:#f5f3ef;padding:16px;border-radius:12px;font-size:0.82rem;line-height:1.8;overflow-x:auto">
+┌─────────────────────────────────────────────────────────┐
+│                    Static Mock Data                      │
+│  products.ts  categories.ts  reviews.ts  testimonials.ts │
+└────────────┬────────────────────────────────┬───────────┘
+             │                                │
+             ▼                                ▼
+    ┌────────────────┐              ┌──────────────────┐
+    │  Server Component│              │  Client Component │
+    │  (RSC — default) │              │  ("use client")    │
+    │                  │              │                    │
+    │  Product listing │              │  ProductCard       │
+    │  Product detail  │              │  CartDrawer         │
+    │  Static pages    │              │  WishlistButton     │
+    │  SEO metadata    │              │  Checkout forms     │
+    └────────┬─────────┘              │  Search/filters    │
+             │                        └─────────┬──────────┘
+             │                                  │
+             │                           ┌──────▼────────┐
+             │                           │  Zustand Stores │
+             │                           │                 │
+             │                           │  useCartStore   │
+             │                           │  useWishlist    │
+             │                           └────────┬────────┘
+             │                                    │
+             ▼                                    ▼
+    ┌─────────────────────────────────────────────────────┐
+    │                  User sees updated UI                │
+    │  SSR'd pages hydrate → client interactivity takes over│
+    └─────────────────────────────────────────────────────┘
+      </pre>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+        <div style="background:#f5f3ef;padding:12px;border-radius:8px;font-size:0.8rem">
+          <strong>Next.js RSC pattern:</strong> Product data renders on the server for SEO. Client components (cart button, wishlist heart, checkout) hydrate with Zustand state. Best of both worlds.
+        </div>
+        <div style="background:#f5f3ef;padding:12px;border-radius:8px;font-size:0.8rem">
+          <strong>No React Query needed:</strong> With static mock data and no real API, Zustand + direct imports is the right level of complexity. React Query would be overkill here.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Computed Values (derived in components, not stored)</h3>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Cart subtotal</strong><br>sum(item.price × item.qty)</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Cart item count</strong><br>sum(item.qty)</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Tax (8.25%)</strong><br>subtotal × rate</div></div>
+    <div class="mockup" style="margin:0"><div class="mockup-body" style="font-size:0.8rem"><strong>Filtered products</strong><br>by category, price, rating, search</div></div>
+  </div>
+</div>
