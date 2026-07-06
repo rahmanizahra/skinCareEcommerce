@@ -18,9 +18,9 @@ export function calculateCartSummary(
 ): CartSummary {
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const TAX_RATE = 0.0825;
-  const tax = parseFloat((subtotal * TAX_RATE).toFixed(2));
-  const shipping = subtotal > 75 ? 0 : 5.99;
-  const total = parseFloat((subtotal + tax + shipping).toFixed(2));
+  const tax = Math.round(subtotal * TAX_RATE * 100) / 100;
+  const shipping = subtotal === 0 ? 0 : subtotal > 75 ? 0 : 5.99;
+  const total = Math.round((subtotal + tax + shipping) * 100) / 100;
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
   return { subtotal, tax, shipping, total, itemCount };
 }

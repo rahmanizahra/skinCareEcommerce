@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aura — Botanical Skincare E-Commerce
 
-## Getting Started
+A portfolio-grade e-commerce storefront for a premium skincare brand. Built to demonstrate production-quality front-end engineering.
 
-First, run the development server:
+## Quick Start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # Production build
+npm test           # Run 30 unit/component tests
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) with React Server Components |
+| Language | TypeScript (strict mode) |
+| Styling | Tailwind CSS v4 with custom design tokens |
+| State | Zustand with localStorage persistence |
+| Server State | TanStack Query v5 |
+| Forms | React Hook Form + Zod |
+| Animation | Framer Motion |
+| Icons | Lucide React |
+| Testing | Vitest + React Testing Library |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Architecture
 
-## Learn More
+```
+src/
+├── app/                      # Next.js App Router (11 routes)
+│   ├── layout.tsx            # Root: Navbar, Footer, CartDrawer, Providers
+│   ├── page.tsx              # Landing page
+│   ├── products/             # Listing + detail
+│   ├── checkout/             # 3-step wizard
+│   ├── wishlist/             # Saved products
+│   ├── account/              # Profile + Orders
+│   ├── auth/                 # Login + Register
+│   └── not-found.tsx         # 404
+├── components/ui/            # Shared primitives
+├── features/                 # Feature-based domain logic
+│   ├── cart/                 # store + CartDrawer, CartItem, CartButton
+│   ├── wishlist/             # store + WishlistButton
+│   ├── products/             # ProductCard, Grid, SearchInput, FilterBar
+│   ├── checkout/             # Stepper, Zod schemas
+│   ├── auth/                 # LoginForm, RegisterForm
+│   ├── account/             
+│   ├── home/                 
+│   └── layout/               # Navbar, Footer
+├── lib/                      # Utils + mock API + 16 products
+├── hooks/                    # useDebounce, useMediaQuery
+└── types/                    # Product, Cart, User, Order, Review
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **16 skincare products** across Cleansers, Serums, Moisturizers, Masks
+- **Product listing** — search, category pills, sort, responsive grid
+- **Product detail** — gallery, size variants, quantity, ingredients, reviews, related
+- **Cart drawer** — slide-in, quantity stepper, persistent (localStorage)
+- **Wishlist** — heart toggle, persistence, dedicated page
+- **3-step checkout** — Shipping → Payment → Review with Zod + React Hook Form
+- **Auth pages** — Login and Register with polished mock UI
+- **Account area** — Profile, addresses, order history
+- **Responsive** — Mobile menu, adaptive grids, stacked layouts
+- **Skeleton loading**, empty states, 404 page
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Design — Soft Botanical
 
-## Deploy on Vercel
+Sage greens, warm creams, earth tones. Inter + Playfair Display. Inspired by Aesop and Rituals.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Testing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test              # 30 tests across 4 files
+npm run test:e2e      # Playwright E2E (optional)
+```
+
+| Test file | Coverage |
+|---|---|
+| `__tests__/utils.test.ts` | formatPrice, cart totals, cn, truncate |
+| `__tests__/cart-store.test.ts` | Add, remove, update, clear, toggle |
+| `__tests__/wishlist-store.test.ts` | Add, remove, toggle, isWishlisted |
+| `__tests__/validation.test.ts` | Shipping + payment Zod schemas |
+
+## Key Decisions
+
+- **No real backend** — Static mock data with async wrappers. TanStack Query demonstrates server-state patterns.
+- **Cart by product + size** — Different sizes are separate cart entries.
+- **SSR for SEO** — Product pages render server-side; interactive pieces hydrate client-side.
+- **localStorage persistence** — Zustand's `persist` middleware for cart and wishlist.
+- **Free shipping over $75**, tax at 8.25%.
+
+---
+
+Portfolio demo. Not affiliated with any real brand.
