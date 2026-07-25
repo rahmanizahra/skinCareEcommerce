@@ -8,7 +8,7 @@ export interface Testimonial {
 }
 
 const avi = (initials: string) =>
-  `https://placehold.co/200x200/c8d6c0/5c7a5e?text=${initials}`;
+  `/images/avatar-${initials}.jpg`;
 
 export const testimonials: Testimonial[] = [
   { id: "tst-001", author: "Elena Marchetti", role: "Skincare Enthusiast & Blogger", body: "Aura has completely transformed my approach to skincare. The ingredients are transparent, the formulations are thoughtful, and my skin has never looked better. I've replaced my entire 10-step routine with their curated essentials.", rating: 5, avatar: avi("EM") },

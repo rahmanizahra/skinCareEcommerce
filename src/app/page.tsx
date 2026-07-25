@@ -35,7 +35,7 @@ export default async function HomePage() {
           <div className="relative hidden lg:block">
             <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-cream-200 shadow-elevated">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://placehold.co/800x1000/c8d6c0/5c7a5e?text=Aura+Skincare" alt="Aura skincare products" className="h-full w-full object-cover" />
+              <img src="/images/hero.jpg" alt="Aura skincare products" className="h-full w-full object-cover" />
             </div>
             <div className="absolute -bottom-6 -left-6 rounded-xl bg-white p-4 shadow-elevated">
               <p className="text-2xl font-bold text-sage-900">16</p>
@@ -82,10 +82,10 @@ export default async function HomePage() {
           <h2 className="font-serif text-display text-sage-900 text-center">Shop by Category</h2>
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { href: "/products?category=cleansers", label: "Cleansers", desc: "Where your ritual begins", img: "https://placehold.co/600x800/c8d6c0/5c7a5e?text=Cleansers" },
-              { href: "/products?category=serums", label: "Serums & Treatments", desc: "Potent active formulas", img: "https://placehold.co/600x800/e6ede4/5c7a5e?text=Serums" },
-              { href: "/products?category=moisturizers", label: "Moisturizers", desc: "Find your perfect hydration", img: "https://placehold.co/600x800/d9d0c0/5c7a5e?text=Moisturizers" },
-              { href: "/products?category=masks", label: "Masks & Extras", desc: "Elevate your ritual", img: "https://placehold.co/600x800/f2dcc0/5c7a5e?text=Masks" },
+              { href: "/products?category=cleansers", label: "Cleansers", desc: "Where your ritual begins", img: "/images/cat-cleansers.jpg" },
+              { href: "/products?category=serums", label: "Serums & Treatments", desc: "Potent active formulas", img: "/images/cat-serums.jpg" },
+              { href: "/products?category=moisturizers", label: "Moisturizers", desc: "Find your perfect hydration", img: "/images/cat-moisturizers.jpg" },
+              { href: "/products?category=masks", label: "Masks & Extras", desc: "Elevate your ritual", img: "/images/cat-masks.jpg" },
             ].map((cat) => (
               <Link key={cat.label} href={cat.href} className="group relative overflow-hidden rounded-xl aspect-[3/4] bg-cream-200">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

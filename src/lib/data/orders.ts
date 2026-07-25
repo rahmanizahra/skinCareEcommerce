@@ -1,6 +1,6 @@
 import type { Order } from "@/types";
 
-const pimg = (label: string) => `https://placehold.co/200x200/e6ede4/5c7a5e?text=${label}`;
+const pimg = (label: string) => `/images/products/order-${label.toLowerCase()}.jpg`;
 
 export const mockOrders: Order[] = [
   {
